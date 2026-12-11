@@ -1,75 +1,82 @@
-# The Mom Notes
+# Saga's Scout
 
-![License](https://img.shields.io/badge/license-CC--BY--NC%204.0-lightgrey)  
-[![Live Site](https://img.shields.io/badge/live-themomnotes.com-brightgreen)](https://themomnotes.com)  
-[![GitHub Repo](https://img.shields.io/badge/repo-GalitDotan/the--mom--notes-blue)](https://github.com/GalitDotan/the-mom-notes)  
-[![GitHub Issues](https://img.shields.io/github/issues/GalitDotan/the-mom-notes)](https://github.com/GalitDotan/the-mom-notes/issues)  
-[![Last Commit](https://img.shields.io/github/last-commit/GalitDotan/the-mom-notes)](https://github.com/GalitDotan/the-mom-notes/commits/main)  
-[![Built with Base44](https://img.shields.io/badge/built%20with-Base44-purple)](https://base44.com)
+Saga's Scout is a standalone, browser-first app for capturing customer conversation insights using the symbol system from Rob Fitzpatrick’s book, *The Mom Test*.
 
+## Why this app exists
 
-**Customer conversations, captured with clarity.**
+This project is inspired by and gives full credit to Rob Fitzpatrick, author of *The Mom Test* — a must-read book for anyone doing customer development, product interviews, or startup validation.
 
-The Mom Notes is a minimalistic, offline-capable web and mobile app that helps you log customer insights using the symbol system from Rob Fitzpatrick’s excellent book, [*The Mom Test*](https://momtestbook.com/).  
+We highly recommend you buy the book and support Rob’s work:
+👉 https://momtestbook.com
 
-This app is designed to help founders, product teams, and researchers focus on what matters:  
-- ⚡ Pain points  
-- 🥅 Jobs to be done  
-- ⭐ Follow-up tasks  
-- And much more — all marked with quick, recognizable emoji signals.
+> This project is not affiliated with, endorsed by, or officially connected to Rob Fitzpatrick or The Mom Test. It is a tribute tool for founders, product teams, and researchers who want to apply the lessons in their own workflows.
 
-## ✨ Features
+## What it does
 
-- 📝 Text-only notes tagged with The Mom Test symbols  
-- 🔒 Google Authentication  
-- 📶 Offline-first (works without internet, syncs when online)  
-- 📜 Version history  
-- 🤝 Share notes between users
+- 📝 Create text-only notes using Mom Test symbols
+- 🔎 Search, filter, and sort insights quickly
+- 📜 Track note version history
+- 🚪 Local browser authentication with Name + Email
+- 🖥️ Offline-capable behavior with browser storage persistence
+- 🤝 Local sharing metadata for dashboards and notes
 
-## 🌍 Live App
+## Features
 
-You can access and use the live version of ***The Mom Notes*** here:  
-👉 **[https://themomnotes.com/](https://themomnotes.com/)**
+- Minimal research note editor with emoji-coded categories
+- Dashboard organization for related interview notes
+- Version history for every note
+- Local user sign-in with browser-based persistence
+- Export-friendly note and dashboard workflows
 
-## 🏗️ Hosting
+## Getting started
 
-The Mom Notes is built to be hosted and deployed on **Base44**, a no-code/low-code full-stack platform.  
-Base44 manages both the backend (data, APIs, authentication) and the frontend (PWA delivery) so the app stays scalable, secure, and easy to maintain.
+1. Install dependencies:
 
-If you want to self-host, please note that you will need to:  
-- Set up both the frontend (React/Vite) and backend (Node/Express or similar)  
-- Provide your own database, authentication system, and hosting infrastructure  
-- Adapt the codebase away from Base44 dependencies
+```bash
+npm install
+```
 
-For most users, we recommend keeping it on Base44 for maximum stability and ease.
+2. Run the app locally:
 
-## 👥 About Us
+```bash
+npm run dev
+```
 
-***The Mom Notes*** was created by **Galit Dotan**, an entrepreneur passionate about building thoughtful, user-centered products that help teams make better decisions. Inspired by *The Mom Test*, Galit’s goal is to make it easier for founders, innovators, and researchers to capture the insights that drive meaningful progress.
+3. Build for production:
 
-- LinkedIn: [https://www.linkedin.com/in/galit-dotan-337589204/](https://www.linkedin.com/in/galit-dotan-337589204/)  
-- GitHub: [https://github.com/GalitDotan](https://github.com/GalitDotan)
+```bash
+npm run build
+```
 
-## 🏆 Credits
+4. Preview the production build:
 
-This app is inspired by and gives full credit to **Rob Fitzpatrick**, author of *The Mom Test* — a must-read book for anyone doing customer development, product interviews, or startup validation.
+```bash
+npm run preview
+```
 
-We highly recommend you buy the book and support Rob’s work:  
-👉 [https://momtestbook.com](https://momtestbook.com)
+## Notes on storage
 
-This project is not affiliated with, endorsed by, or officially connected to Rob Fitzpatrick or *The Mom Test*. It’s simply a tribute tool for those who want to apply the lessons in their own workflows.
+This standalone version stores data in `localStorage` inside your browser. That means:
 
-## ⚖️ License
+- Data persists across refreshes on the same browser and device
+- There is no remote sync or server backend
+- Shared dashboards and notes are stored locally and are not sent to an external service
 
-This project is licensed under the **Creative Commons Attribution-NonCommercial 4.0 International License**.
+## Development notes
 
-See the [LICENSE](LICENSE) file for details.
+The app is based on a Vite + React stack with Tailwind-style components and local storage persistence for data.
 
-## ❤️ Contributing
+### Translations
 
-Feel free to open issues or submit pull requests — but remember, commercial use is not permitted under this license.
+All user-visible text lives in `src/i18n/locales/en.ts` and is shown through [react-i18next](https://react.i18next.com/) (`useTranslation()`, or `<Trans>` for text with markup). Only English is shipped for now. Keys and their `{{variables}}` are type-checked against the English file, so a missing key or variable fails `npm run typecheck`.
 
-## 📫 Contact
+To add a language:
 
-Questions or suggestions?  
-Reach out via the project repository or submit an issue!
+1. Copy `src/i18n/locales/en.ts` to `src/i18n/locales/<code>.ts` and translate the values. Mark the object `satisfies TranslationResource` instead of `as const`; plural forms follow the language (e.g. Hebrew adds `_two`).
+2. Register it in `LANGUAGES` in `src/i18n/languages.ts`, with its date-fns locale for relative times.
+
+Text direction (`<html dir>`) and `<html lang>` follow the active language, and dates are formatted for it.
+
+## License
+
+See the `LICENSE` file for more details.
